@@ -56,7 +56,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
 
-// --- 1. MODELO DE DATOS ---
+// --- 1. MODELO DE DATOS ÚNICO ---
 data class HPCharFinal(
     val name: String,
     val species: String,
@@ -73,7 +73,7 @@ data class HPCharFinal(
     val image: String
 )
 
-// --- 2. SERVICIO DE API ---
+// --- 2. SERVICIO DE API ÚNICO ---
 interface HPApiFinal {
     @GET("characters")
     suspend fun getCharacters(): List<HPCharFinal>
@@ -255,7 +255,15 @@ fun translate(t: String): String {
 }
 ```
 
-## ⚙️ Repositorio de Origen
-- **Usuario**: cristmejia2006
-- **Proyecto**: MiAppApi_HarryPoter
-- **API Fuente**: [HP-API](https://hp-api.onrender.com/)
+## ⚙️ Pasos de Instalación
+
+1. **Clonación del Repositorio**:
+   `git clone https://github.com/cristmejia2006/MiAppApi_HarryPoter.git`
+2. **Apertura del Proyecto**: Abrir la carpeta con **Android Studio Ladybug** o superior.
+3. **Sincronización de Gradle**: Esperar a que el IDE descargue las librerías necesarias (Retrofit, Coil, Gson).
+4. **Internet**: Asegurarse de que el dispositivo tenga conexión para cargar los datos de la API.
+5. **Ejecución**: Conectar un dispositivo físico o emulador y presionar el botón **Run**.
+
+## 🔗 Fuente de Datos
+- API: [Harry Potter API (HP-API)](https://hp-api.onrender.com/)
+- Repositorio: [MiAppApi_HarryPoter](https://github.com/cristmejia2006/MiAppApi_HarryPoter)
