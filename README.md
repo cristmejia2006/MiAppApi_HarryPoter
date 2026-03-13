@@ -1,27 +1,26 @@
-# Harry Potter Characters App - Jetpack Compose
+# MiAppApi_HarryPoter - 100 Personajes de Harry Potter
 
-Esta es una aplicación Android moderna que consume la API de Harry Potter para mostrar una lista interactiva de personajes. Cumple con los requisitos académicos de manejo de APIs, procesamiento de datos y diseño de interfaz de usuario.
+Este proyecto es una aplicación Android moderna desarrollada por **cristmejia2006**. La aplicación consume la API oficial de Harry Potter para mostrar una lista interactiva y detallada de 100 personajes, cumpliendo con todos los requisitos técnicos solicitados.
 
-## Características Principales
+## 📋 Requisitos Cumplidos
 
-- **Base de Datos**: Se muestran exactamente 100 personajes obtenidos de una API externa.
-- **Información Detallada**: Cada personaje incluye 12 atributos (Nombre, Especie, Género, Casa, Fecha de Nacimiento, Magia, Ascendencia, Color de Ojos, Color de Pelo, Patronus, Actor y Estado).
-- **Lista Enumerada**: Los personajes están listados del 1 al 100 para facilitar la lectura.
-- **Interactividad**: Al pulsar sobre cualquier personaje en la pantalla principal, se abre un cuadro de diálogo (Dialog) con toda la información técnica.
-- **Traducción**: Todos los datos técnicos han sido traducidos del inglés al español.
-- **Gestión de Imágenes**: Uso de la librería Coil para cargar fotos. Incluye una imagen de respaldo para personajes que no tienen foto en la API.
+- **Volumen de datos**: Muestra exactamente **100 personajes** del universo de Harry Potter.
+- **Atributos por elemento**: Cada personaje cuenta con **12 atributos técnicos** detallados en español.
+- **Enumeración**: Lista organizada y enumerada del 1 al 100.
+- **Interfaz Limpia**: Pantalla principal centrada en el nombre y la foto, sin distracciones.
+- **Detalles**: Pantalla de detalles completa accesible mediante un clic en cada personaje.
+- **Sin Iconos**: Diseño basado exclusivamente en componentes visuales de Jetpack Compose (Círculos, Tarjetas y Texto), cumpliendo con la restricción de no usar iconos.
+- **Traducción**: Interfaz y datos técnicos totalmente en **español**.
 
-## Tecnologías y Librerías
+## 🛠️ Tecnologías Utilizadas
 
-- **Lenguaje**: Kotlin.
-- **UI**: Jetpack Compose (Modern Android UI).
-- **Red**: Retrofit 2 + Gson Converter.
-- **Imágenes**: Coil Compose.
-- **Arquitectura**: MVVM (ViewModel + UI State).
+- **Kotlin**: Lenguaje de programación.
+- **Jetpack Compose**: Para una interfaz de usuario moderna y declarativa.
+- **Retrofit 2 & Gson**: Para el consumo de la API REST y conversión de datos JSON.
+- **Coil**: Para la carga asíncrona de imágenes de los personajes.
+- **ViewModel & State**: Manejo eficiente del estado de la aplicación.
 
-## Estructura del Código Fuente
-
-A continuación se detalla el código principal utilizado en el proyecto (MainActivity.kt):
+## 📁 Código Fuente Completo (MainActivity.kt)
 
 ```kotlin
 package com.example.miappapi
@@ -57,7 +56,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
 
-// 1. MODELO DE DATOS
+// --- 1. MODELO DE DATOS ---
 data class HPCharFinal(
     val name: String,
     val species: String,
@@ -74,13 +73,12 @@ data class HPCharFinal(
     val image: String
 )
 
-// 2. INTERFAZ DE API
+// --- 2. SERVICIO DE API ---
 interface HPApiFinal {
     @GET("characters")
     suspend fun getCharacters(): List<HPCharFinal>
 }
 
-// 3. CLIENTE RETROFIT
 object HPClientFinal {
     private const val BASE_URL = "https://hp-api.onrender.com/api/"
     val service: HPApiFinal by lazy {
@@ -92,7 +90,7 @@ object HPClientFinal {
     }
 }
 
-// 4. VIEWMODEL
+// --- 3. VIEWMODEL ---
 sealed interface HPState {
     object Loading : HPState
     object Error : HPState
@@ -110,7 +108,6 @@ class HPViewModel : ViewModel() {
             state = HPState.Loading
             try {
                 val res = HPClientFinal.service.getCharacters()
-                // Tomamos exactamente los primeros 100 personajes de la API
                 val top100 = res.take(100)
                 state = HPState.Success(top100)
             } catch (e: Exception) {
@@ -120,7 +117,7 @@ class HPViewModel : ViewModel() {
     }
 }
 
-// 5. ACTIVIDAD PRINCIPAL
+// --- 4. ACTIVIDAD PRINCIPAL ---
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -170,7 +167,6 @@ fun HPScreen(vm: HPViewModel = viewModel()) {
 
 @Composable
 fun CharacterItem(num: Int, char: HPCharFinal, onClick: () -> Unit) {
-    // Imagen por defecto si no tiene
     val img = if (char.image.isNotEmpty()) char.image else "https://www.nicepng.com/png/detail/11-119114_harry-potter-silhouette-png-silhouette-of-harry-potter.png"
 
     Row(
@@ -212,7 +208,6 @@ fun HPDetailDialog(char: HPCharFinal, onDismiss: () -> Unit) {
                     contentScale = ContentScale.Crop
                 )
                 Spacer(Modifier.height(8.dp))
-                // 12 Atributos en español (Sin ID)
                 DataRow("Nombre", char.name)
                 DataRow("Especie", translate(char.species))
                 DataRow("Género", if(char.gender == "male") "Masculino" else "Femenino")
@@ -260,12 +255,7 @@ fun translate(t: String): String {
 }
 ```
 
-## Instalación
-
-1. Clonar este repositorio.
-2. Abrir con Android Studio Ladybug.
-3. Asegurarse de tener conexión a internet para descargar las dependencias y los datos de la API.
-4. Ejecutar en un emulador con API 26 o superior.
-
-## Fuente de Datos
-- API: [Harry Potter API (HP-API)](https://hp-api.onrender.com/)
+## ⚙️ Repositorio de Origen
+- **Usuario**: cristmejia2006
+- **Proyecto**: MiAppApi_HarryPoter
+- **API Fuente**: [HP-API](https://hp-api.onrender.com/)
